@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  --color-plum: #170B1B;
+  --color-burgundy: #2A122B;
+  --color-romantic-pink: #F6ABC9;
+  --color-soft-rose: #F8BFD2;
+  --color-cream: #FFF8F4;
+  --color-lavender: #C9A6E8;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #170B1B;
+    color: #FFF8F4;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(246, 171, 201, 0.35);
+    color: #FFF8F4;
+  }
+}
+
+/* Custom scrollbar for romantic letter reading */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #170B1B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(246, 171, 201, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(246, 171, 201, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
