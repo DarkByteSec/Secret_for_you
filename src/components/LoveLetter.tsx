@@ -48,7 +48,7 @@ export const LoveLetter: React.FC<LoveLetterProps> = ({ onClose }) => {
         aria-hidden="true"
       />
 
-      <div className="relative z-10 px-1 sm:px-3 py-2">
+      <div dir="rtl" className="relative z-10 px-1 sm:px-3 py-2 text-right">
         {/* Greeting */}
         <motion.p
           custom={0}
@@ -76,20 +76,26 @@ export const LoveLetter: React.FC<LoveLetterProps> = ({ onClose }) => {
         </div>
 
         {/* Closing & Signature */}
-        <motion.div
-          custom={LETTER_CONTENT.paragraphs.length + 1}
-          initial="hidden"
-          animate="visible"
-          variants={itemVariants}
-          className="mt-9 border-t border-romantic-pink/25 pt-6"
-        >
-          <p className="font-serif text-lg sm:text-xl italic text-burgundy/85">
-            {LETTER_CONTENT.closing}
-          </p>
-          <p className="mt-1 font-serif text-xl sm:text-2xl font-semibold text-burgundy">
-            {LETTER_CONTENT.signature}
-          </p>
-        </motion.div>
+        {(LETTER_CONTENT.closing || LETTER_CONTENT.signature) && (
+          <motion.div
+            custom={LETTER_CONTENT.paragraphs.length + 1}
+            initial="hidden"
+            animate="visible"
+            variants={itemVariants}
+            className="mt-9 border-t border-romantic-pink/25 pt-6"
+          >
+            {LETTER_CONTENT.closing && (
+              <p className="font-serif text-lg sm:text-xl italic text-burgundy/85">
+                {LETTER_CONTENT.closing}
+              </p>
+            )}
+            {LETTER_CONTENT.signature && (
+              <p className="mt-1 font-serif text-xl sm:text-2xl font-semibold text-burgundy">
+                {LETTER_CONTENT.signature}
+              </p>
+            )}
+          </motion.div>
+        )}
 
         {/* Subtle footer action */}
         {onClose && (
